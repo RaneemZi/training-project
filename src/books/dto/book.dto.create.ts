@@ -8,6 +8,7 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
 
 export class CreateBookDto {
@@ -28,10 +29,11 @@ export class CreateBookDto {
   @IsInt()
   @IsNotEmpty()
   @Min(1000)
-  @Max(9999)
+  @Max(new Date().getFullYear())
   year: number;
 
   @IsString()
   @IsOptional()
+  @MaxLength(200)
   notes?: string | null;
 }

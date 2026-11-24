@@ -14,7 +14,9 @@ export class BooksService {
   }
 
   findAll() {
-    return this.prisma.book.findMany();
+    return this.prisma.book.findMany({
+      orderBy:{ id: 'asc'},
+    });
   }
 
   async findOne(id: number) {

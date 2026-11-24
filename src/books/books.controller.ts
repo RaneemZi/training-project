@@ -9,6 +9,8 @@ import {
   ParseIntPipe,
   UseInterceptors,
   UseGuards,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/book.dto.create';
@@ -17,6 +19,7 @@ import { PositiveIdPipe } from '../common/pipes/positive-id.pipe';
 import { RequestTimingInterceptor } from '../common/interceptors/request-timing.interceptors';
 import { BooksWriteGuard } from '../common/guards/books-write.guard';
 import { UserAgent } from '../common/decorators/user-agent.decorator';
+import { ApiNoContentResponse } from '@nestjs/swagger';
 
 @Controller('books')
 @UseInterceptors(RequestTimingInterceptor)
@@ -49,7 +52,9 @@ export class BooksController {
 
   @Delete(':id')
   @UseGuards(BooksWriteGuard)
-  remove(@Param('id', ParseIntPipe, PositiveIdPipe) id: number) {
-    return this.booksService.remove(id);
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiNoContentResponse({ description: 'Book deleted successfully' })
+  async remove(@Param('id', ParseIntPipe, PositiveIdPipe) id: number):Promise<void> {
+  await this.booksService.remove(id);
   }
 }
