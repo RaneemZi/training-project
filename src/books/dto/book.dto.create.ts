@@ -8,8 +8,8 @@ import {
   Min,
   MinLength,
 } from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
+import { Note } from '../../generated/prisma/client';
 
 export class CreateBookDto {
   @IsString()
@@ -32,8 +32,4 @@ export class CreateBookDto {
   @Max(new Date().getFullYear())
   year: number;
 
-  @IsString()
-  @IsOptional()
-  @MaxLength(200)
-  notes?: string | null;
 }

@@ -23,6 +23,18 @@ export class PrismaExceptionFilter extends BaseExceptionFilter {
     }
 
     switch (exception.code) {
+      case 'P2003': {
+        const adapterError = exception.meta?.driverAdapterError as
+          | { cause?: { constraint?: { index?: string } } }
+          | undefined;
+
+        if (adapterError?.cause?.constraint?.index === 'UserBook_bookId_fkey') {
+          return super.catch(new NotFoundException('Book was not found'), host);
+        }
+
+        return super.catch(exception, host);
+      }
+
       case 'P2025':
         return super.catch(
           new NotFoundException('The Requested Record Was Not Found'),

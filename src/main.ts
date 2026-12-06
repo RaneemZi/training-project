@@ -9,6 +9,7 @@ async function bootstrap() {
     .setTitle('My API')
     .setDescription('My API description')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
   const swagger = SwaggerModule.createDocument(app, document);
   SwaggerModule.setup('api', app, swagger);

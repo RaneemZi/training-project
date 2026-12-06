@@ -30,6 +30,22 @@ export class BooksService {
     return book;
   }
 
+  findBookByAuthor(author?: string, name?: string, year?: number) {
+    return this.prisma.book.findMany({
+      where: {
+        name: {
+          contains:name,
+        },
+        author: {
+          contains: author,
+        },
+        year: {
+          equals: year,
+        }
+      },
+    });
+  }
+
    update(id: number, book: UpdateBookDto) {
    return this.prisma.book.update({
       where: { id },

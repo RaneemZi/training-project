@@ -19,7 +19,8 @@ import { PositiveIdPipe } from '../common/pipes/positive-id.pipe';
 import { RequestTimingInterceptor } from '../common/interceptors/request-timing.interceptors';
 import { BooksWriteGuard } from '../common/guards/books-write.guard';
 import { UserAgent } from '../common/decorators/user-agent.decorator';
-import { ApiNoContentResponse } from '@nestjs/swagger';
+import { ApiNoContentResponse, ApiQuery} from '@nestjs/swagger';
+import { Query } from '@nestjs/common';
 
 @Controller('books')
 @UseInterceptors(RequestTimingInterceptor)
@@ -37,6 +38,18 @@ export class BooksController {
     console.log(`Client: ${userAgent}`);
     return this.booksService.findAll();
   }
+
+   @Get('search')
+@ApiQuery({ name: 'name', required: false, type: String })
+@ApiQuery({ name: 'author', required: false, type: String })
+@ApiQuery({ name: 'year', required: false, type: Number })
+findBookByAuthor(
+  @Query('author') author?: string,
+  @Query('name') name?: string,
+  @Query('year', new ParseIntPipe({ optional: true })) year?: number,
+) {
+  return this.booksService.findBookByAuthor(author, name, year);
+}
 
   @Get(':id')
   findOne(@UserAgent() userAgent: string, @Param('id', ParseIntPipe, PositiveIdPipe) id: number) {
