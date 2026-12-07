@@ -11,6 +11,7 @@ import {
   UseGuards,
   HttpCode,
   HttpStatus,
+  DefaultValuePipe,
 } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/book.dto.create';
@@ -34,9 +35,13 @@ export class BooksController {
   }
 
   @Get()
-  findAll(@UserAgent() userAgent: string) {
+  @ApiQuery({ name: 'page', required: false, type: Number })
+  @ApiQuery({ name: 'limit', required: false, type: Number })
+  findAll(@UserAgent() userAgent: string, 
+          @Query('page', new DefaultValuePipe(1), new ParseIntPipe({ optional: true })) page?: number, 
+          @Query('limit', new DefaultValuePipe(10), new ParseIntPipe({ optional: true })) limit?: number  ) {
     console.log(`Client: ${userAgent}`);
-    return this.booksService.findAll();
+    return this.booksService.findAll({ page, limit });
   }
 
    @Get('search')

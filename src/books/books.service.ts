@@ -13,9 +13,17 @@ export class BooksService {
     });
   }
 
-  findAll() {
+  findAll({
+  page = 1,
+  limit = 10,
+}: {
+  page?: number;
+  limit?: number;
+} = {}) {
     return this.prisma.book.findMany({
       orderBy:{ id: 'asc'},
+      skip: (page - 1) * limit,
+      take: limit,
     });
   }
 
