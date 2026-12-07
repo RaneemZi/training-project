@@ -45,16 +45,21 @@ export class BooksController {
   }
 
    @Get('search')
-@ApiQuery({ name: 'name', required: false, type: String })
-@ApiQuery({ name: 'author', required: false, type: String })
-@ApiQuery({ name: 'year', required: false, type: Number })
-findBookByAuthor(
-  @Query('author') author?: string,
-  @Query('name') name?: string,
-  @Query('year', new ParseIntPipe({ optional: true })) year?: number,
-) {
+   @ApiQuery({ name: 'name', required: false, type: String })
+   @ApiQuery({ name: 'author', required: false, type: String })
+   @ApiQuery({ name: 'year', required: false, type: Number })
+  findBookByAuthor(
+    @Query('author') author?: string,
+    @Query('name') name?: string,
+    @Query('year', new ParseIntPipe({ optional: true })) year?: number,
+  ) {
   return this.booksService.findBookByAuthor(author, name, year);
-}
+  }
+
+ @Get('stats')
+  async getBooksStatsGroupByAuthor() {
+    return this.booksService.getBooksStatsGroupByAuthor();
+  }
 
   @Get(':id')
   findOne(@UserAgent() userAgent: string, @Param('id', ParseIntPipe, PositiveIdPipe) id: number) {
@@ -75,4 +80,5 @@ findBookByAuthor(
   async remove(@Param('id', ParseIntPipe, PositiveIdPipe) id: number):Promise<void> {
   await this.booksService.remove(id);
   }
+
 }

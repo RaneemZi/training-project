@@ -69,4 +69,23 @@ export class BooksService {
 
     return 'The Book Has Been Deleted';
   }
+
+    async getBooksStatsGroupByAuthor() {
+    const [stats, byAuthor] = await Promise.all([
+       this.prisma.book.aggregate({  
+      _count: { _all: true },
+      _min: { year: true },
+      _max: { year: true },
+    }),
+     this.prisma.book.groupBy({
+      by: ['author'],
+      _count: { author: true },
+      orderBy: { _count: { author: 'desc' } },
+    }),
+    ]);
+    
+    return { stats, byAuthor };
+
+  }
+
 }
